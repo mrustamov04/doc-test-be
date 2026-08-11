@@ -1,0 +1,11 @@
+MODULE Loyalty;
+
+REQUIRE System;
+
+CLASS LoyaltyAccount 'Счёт лояльности';
+
+balance 'Баланс баллов' = DATA INTEGER (LoyaltyAccount);
+
+accrue 'Начислить баллы' (LoyaltyAccount a, INTEGER pts) {
+    balance(a) <- (OVERRIDE balance(a), 0) + pts;
+}
